@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototypes in JS</title>
+  </head>
+  <body>
+    <h1>Prototypes in JS</h1>
+    <script>
+      const vehicle = {
+        drive() {
+          console.log(`Driving ${this.brand} of ${car.color()} color.`);
+        },
+      };
+
+      const car = Object.create(vehicle);
+      car.brand = "Toyota";
+      car.color = function () {
+        return 'Grey'
+      };
+
+      car.drive();
+    </script>
+  </body>
+</html>

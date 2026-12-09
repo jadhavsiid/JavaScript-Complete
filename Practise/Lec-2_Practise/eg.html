@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lec-2 Prac</title>
+</head>
+<body>
+    <script>
+        let vegeName = 'lemon'
+        let anothervegeName = vegeName
+        console.log(anothervegeName);
+
+        anothervegeName = 'citrus'
+        console.log(anothervegeName);
+        console.log(vegeName);
+
+        let userOne = {
+            userId: 'U456',
+            userName: 'John'
+        }
+
+        let userTwo = userOne
+
+        console.log(userOne);
+        console.log(userTwo);
+               
+        userTwo.userId  = 'U789'
+        
+        console.log(userOne);
+        console.log(userTwo);
+        
+    </script>
+</body>
+</html>
