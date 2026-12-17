@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constructor function</title>
+</head>
+<body>
+    <script>
+
+        // Constructor function - A regular JS function used as a blueprint to create multiple similar objects, alwys called with new keyword.
+
+        // ===== Eg-1 ==========================
+       function Person(name,age){
+            this.name = name
+            this.age = age
+        }
+
+        function Car(make,model){
+            this.make = make
+            this.model = model
+        }
+
+        let myCar = new Car("Toyota","Camry")
+        console.log(myCar);
+
+        let employee = new Person('John',23)
+        console.log(employee);
+        
+        // ===== Eg-2 ==========================
+
+        function nameAndLang(name,language){
+            this.name = name
+            this.language = language
+
+            this.describe = function(){
+                return `My name is ${this.name} and I code in ${this.language}`
+            }
+        }
+
+        let person1 = new nameAndLang('Jack','JavaScript')
+        let person2 = new nameAndLang('Jill','Java')
+        
+
+        console.log(person1.describe());
+        console.log(person2.describe());
+
+       // == Eg-3 (.prototype Best Practice) ==
+
+       function salary(id,amount){
+        this.id = id
+        this.amount = amount
+    }
+      salary.prototype.credited = function(){
+        return `Amount ${this.amount} credited for the employee with an id ${this.id}.`
+      }
+
+      let emp1 = new salary('1001','25000')
+      console.log(emp1);
+      console.log(emp1.credited());
+      
+      let emp2 = new salary('1002','50000')
+      console.log(emp2.credited());
+
+
+    //   Error catching
+    function drink(drinkName){
+        if(!new.target){
+            throw new Error("Drink must be called with new keyword.")
+        }
+
+        this.drinkName = drinkName
+    }
+
+    drink.prototype.drinking = function(){
+        return `You're drinking ${this.drinkName}`
+    }
+
+    let tea = new drink('tea')
+    console.log(tea);
+    console.log(tea.drinking());
+
+    let coffee = new drink('coffee')
+    console.log(coffee);
+    console.log(coffee.drinking());
+    </script>
+</body>
+</html>

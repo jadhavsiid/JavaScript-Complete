@@ -21,6 +21,25 @@
       };
 
       car.drive();
+
+// ================================ getPrototypeOf() and setPrototypeOf() =============================================
+      const animal = {
+        eat(){
+          console.log('Eating');
+        }
+      }
+      
+      const dog = {
+        bark(){
+          console.log("Dog bark's");
+        }
+      }
+
+      console.log(dog.eat);
+      Object.setPrototypeOf(dog,animal)
+      console.log(dog.eat());
+
+      console.log(Object.getPrototypeOf(dog) === animal);
     </script>
   </body>
 </html>
