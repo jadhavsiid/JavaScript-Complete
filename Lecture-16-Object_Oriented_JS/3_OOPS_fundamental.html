@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOPS Fundamental</title>
+</head>
+<body>
+    <script>
+        // Objecg literal
+        let car = {
+            make: "Toyota",
+            model: "Camry",
+            year: 2020,
+
+            starts: function(){
+                return `${this.make} car started in the year ${this.year}`
+            }
+        }
+
+        console.log(car.starts());
+
+
+
+        function Person(name, age){
+            this.name = name
+            this.age = age
+        }
+
+
+        let magneto = new Person("Magneto",60)
+        console.log(magneto.name);
+
+        function Animal(name,sound){
+            this.name = name
+            this.sound = sound
+        }
+
+        Animal.prototype.soundMakes = function(){
+            return `${this.name} makes ${this.sound} sound.`
+        }
+
+        let duck = new Animal('Duck','Quackle')
+        console.log(duck.soundMakes());
+
+
+        // Creation of class
+        class Vehicle{
+            constructor(make,model) {
+                this.make = make
+                this.model = model
+            }
+
+            start(){
+                return `${this.model} is a car from ${this.make}.`
+            }
+        }
+
+
+        // Inheritance
+        class Car extends Vehicle {
+            drive(){
+                return `${this.make} is an inheritance example.`
+            }
+        }
+
+        let myCar = new Car("BMW","S3")
+        console.log(myCar.start());
+        console.log(myCar.drive());
+
+        let myVehicle = Vehicle("BMW","S3")
+        console.log(myVehicle.make);
+</script>
+</body>
+</html>
