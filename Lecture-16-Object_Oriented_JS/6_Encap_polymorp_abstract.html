@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encapsulation, Polymorphism and Abstraction</title>
+</head>
+<body>
+    <h1>Encapsulation, Polymorphism and Abstraction</h1>
+
+    <script>
+        // Encapsulation
+        class BankAccount{
+            #balance = 0;
+
+            deposit(amount){
+                this.#balance += amount
+                return this.#balance
+            }
+
+            getBalance(){
+                return `$${this.#balance}`
+            }
+        }
+
+        let newAccount = new BankAccount()
+        // console.log(newAccount.#balance);
+        console.log(newAccount.getBalance());
+
+        // Abstraction
+        class CoffeMachine{
+            start(){
+                // call DB
+                // filter value
+                return `Starting the machine...`
+            }
+
+            brewCoffee(){
+                // complex calculation
+                return `Brewing coffee...`
+            }
+
+            pressStartButton(){
+                let startMsg = this.start()
+                console.log(startMsg);
+
+                let startBrew = this.brewCoffee()
+                console.log(startBrew);
+            }
+        }
+
+        let myMachine = new CoffeMachine()
+        // console.log(myMachine.start());
+        // console.log(myMachine.brewCoffee());
+        console.log(myMachine.pressStartButton());
+
+        // Polymorphism
+        class Bird{
+            fly(){
+                return 'Flying...'
+            }
+        }
+
+        class Penguin extends Bird{
+            fly(){
+                return `Penguin can't fly`
+            }
+        }
+
+        let newBird = new Bird()
+        let newPenguin = new Penguin()
+        console.log(newBird.fly());
+        console.log(newPenguin.fly());
+
+        // static method
+        class Calculator{
+            static add(a,b){
+                return a + b
+            }
+        }
+
+        // let newSum = new Calculator()
+        // console.log(newSum.add(5,2));
+        console.log(Calculator.add(5,4));
+    </script>
+
+</body>
+</html>
