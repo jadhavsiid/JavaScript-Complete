@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getters and Setters</title>
+</head>
+<body>
+    <h1>Getters and Setters</h1>
+
+    <script>
+        class User{
+            constructor(email,password){
+                this.email = email
+                this.password = password
+            }
+
+        // Below code leads to stack overflow error
+            // get password(){
+            //     return this.password
+            // }
+            // set password(value){
+            //     this.password = value
+            // }
+
+            // To overcome stack overflow error we change the variable name slightly by using underscore
+            get password(){
+                // return keyword is used
+                return this._password
+            }
+            set password(value){
+                // return keyword is not used
+                this._password = value.toUpperCase()
+            }
+
+            // Likewise playing with email
+            get email(){
+                return this._email
+            }
+            set email(value){
+                value = 'naughtySid69@yahoo.com'
+                this._email = value
+            }
+        }
+
+        let newUser = new User('siddhesh145@g.com','kite')
+        console.log(newUser.password);
+        console.log(newUser.email);
+
+    </script>
+</body>
+</html>
