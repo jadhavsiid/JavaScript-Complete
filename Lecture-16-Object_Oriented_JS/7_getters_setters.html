@@ -47,6 +47,27 @@
         console.log(newUser.password);
         console.log(newUser.email);
 
+        // getters and setters in object
+        
+        const Usertwo = {
+            _email: 'S@sj.com',
+            _password: "bow",
+
+            get email(){
+                return this._email.toUpperCase()
+            },
+
+            set email(value){
+                this._email = value
+            }
+        }
+
+
+        const anotherUser = Object.create(Usertwo)
+        console.log(anotherUser._email)
+
+
+
     </script>
 </body>
 </html>
