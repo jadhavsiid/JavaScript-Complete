@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lexical Scoping</title>
+  </head>
+  <body>
+    <h1>Lexical Scoping</h1>
+    <button id="orange">Orange button</button>
+    <button id="green">Green button</button>
+
+    <script>
+      let outer = () => {
+        let username = "User1";
+
+        let inner = () => {
+            let secret = 'my123'
+          console.log(`inner ${username}`);
+        };
+        
+        // let inner2 = () =>{
+        //     console.log(secret);
+        // }
+        inner();
+        // inner2()
+      };
+    outer()
+    
+    //   console.log(`outside ${username}`);
+
+
+    // Closure
+
+    function clickHandler(color){
+
+        return function(){
+            document.body.style.backgroundColor = `${color}`
+        }
+    }
+
+    document.getElementById('orange').addEventListener('click',clickHandler('orange'))
+    document.getElementById('green').addEventListener('click',clickHandler('green'))
+    </script>
+  </body>
+</html>
