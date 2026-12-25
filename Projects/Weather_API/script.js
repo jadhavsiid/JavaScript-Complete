@@ -20,22 +20,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // console.table(cityInput, getWeatherBtn,weatherInfo, cityName, temper, descrpt)
 
-  getWeatherBtn.addEventListener("click", () => {
+  getWeatherBtn.addEventListener("click", async() => {
     let city = cityInput.value.trim();
     if (city === "") {
       blankAlert.style.display = "block";
     } else {
-
-       
+      try {
+        const weatherData = await fetchWeatherData(city)
+        displayWeatherData(weatherData)
+      } catch (error) {
+        displayError()
+      }
     }
   });
 
-  const fetchWeatherData = () => {
+  const fetchWeatherData = async(city) => {
     // gets the data
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+
+    const response = await fetch(url)
+    console.log(response);
+    console.log(typeof response);
+
+    if(!response.ok){
+      throw new error(displayError())
+    }
+    const data = await response.json()
+    return data
+
   };
 
-  const displayWeatherData = () => {
+  const displayWeatherData = (data) => {
     // display the data
+    console.log(data);
+    
   };
 
   const displayError = () => {
