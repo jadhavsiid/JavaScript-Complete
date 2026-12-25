@@ -52,8 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const displayWeatherData = (data) => {
     // display the data
+    weatherInfo.classList.remove("hidden");
     console.log(data);
-    
+    const{name,main,weather} = data
+    cityName.textContent = name
+    temper.textContent = `Temperature: ${main.temp}`
+    descrpt.textContent = weather[0].description
   };
 
   const displayError = () => {
